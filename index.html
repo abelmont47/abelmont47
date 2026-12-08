@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bbelmont</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header>
+    <button id="toggle-theme-btn2" aria-label="Cambiar tema">
+      <img src="img/theme-toggle.png" alt="Cambiar tema">
+    </button>
+  </header>
+
+  <img class="corner-image" src="img/ALIEN%20.png" alt="Rostro alienígena de graffiti">
+
+  <button id="brand-btn" class="brand-button" type="button" aria-expanded="false" aria-controls="latest-release" data-text="Bbelmont">
+    Bbelmont
+  </button>
+
+  <dialog id="mood-dialog" class="mood-dialog" aria-labelledby="mood-dialog-title">
+    <button id="close-mood-dialog" class="mood-dialog-close" type="button">Cerrar</button>
+    <h2 id="mood-dialog-title">¿Cómo te sientes hoy?</h2>
+    <div class="mood-options">
+      <button class="mood-option" type="button" data-mood="in-love">
+        <img src="img/ALIEN ENAMORADO.png" alt="">
+        <span>Enamorado</span>
+      </button>
+      <button class="mood-option" type="button" data-mood="sad">
+        <img src="img/ALIEN TRISTE.png" alt="">
+        <span>Triste</span>
+      </button>
+      <button class="mood-option" type="button" data-mood="neutral">
+        <img src="img/ALIEN%20.png" alt="">
+        <span>Con ansiedad</span>
+      </button>
+    </div>
+  </dialog>
+
+  <main id="latest-release" hidden>
+    <p id="mood-recommendation" class="mood-recommendation" aria-live="polite" tabindex="-1"></p>
+    <p class="latest-releases">LATEST RELEASE</p>
+    <div class="release-covers">
+     
+      <div class="iphone-frame">
+        <img class="iphone-device" src="img/iphone-6-frame.png" alt="">
+        <span class="iphone-screen" aria-hidden="true"></span>
+        <img id="release-cover" class="release-cover" src="img/welcome-cover.png" alt="Reproducir preview de Weekend" role="button" tabindex="0" aria-label="Reproducir en loop los primeros 8 segundos de Weekend">
+      </div>
+      <p class="release-description">La canción «Weekend» de El Belmont trata sobre un chico que está completamente atraído por una mujer, tanto física como emocionalmente. Expresa sus ganas de estar con ella, tener relaciones sexuales, fumar, beber y pasar todo el fin de semana juntos disfrutando de su intimidad. También habla de cómo ella lo tiene pensando en ella constantemente y cómo ha empezado a desarrollar sentimientos que van más allá del deseo físico. Aunque la canción tiene un ambiente atrevido, sensual y fiestero, en el fondo habla de un chico que se está enamorando, quiere tener a esa persona en su vida y necesita saber si ella siente lo mismo o si simplemente está jugando con él.</p>
+      <p class="cookie-description">Cookies trata sobre un chico que recuerda una relación o un amor que tuvo en el pasado y que todavía no logra superar. Extraña los momentos que compartieron, los besos, las miradas y la intimidad que tenía con esa persona. Aunque intenta aparentar que lleva una vida llena de fiestas, dinero, lujos, mujeres y excesos, en realidad sigue pensando en ella y desea volver a tenerla cerca. También muestra una contradicción emocional, quiere volver a estar con ella, pero al mismo tiempo tiene miedo de enamorarse y salir lastimado. En el fondo, la canción habla de un amor que se perdió, la nostalgia por una persona especial, el deseo de recuperarla y el intento de ocultar los sentimientos detrás de una vida de fiesta y excesos.</p>
+      <p class="no-se-description">«No lo se» trata sobre alguien que está pasando por una especie de duelo después de perder el contacto con una mujer con la que tuvo una relación muy intensa, tanto emocional como sexualmente. La canción también habla de cómo los recuerdos pueden convertirse en una especie de búsqueda constante, no solo físicamente, sino que también la busca en las cosas que le recuerdan a ella. Los celos, la inseguridad y la curiosidad por saber qué está haciendo ella ahora que ya no están juntos.<br><br>También existe un contraste interesante entre el sentimiento de extrañarla y el deseo sexual que todavía siente por ella, pero al mismo tiempo expresa una mezcla de seguridad, orgullo y ego masculino. Aunque no estén juntos, él cree que la conexión íntima que tenían era especial y que ningún otro hombre podrá darle lo mismo, hay una contradicción que puede ser el corazón de toda la canción ya que él quiere saber si ella ya está con alguien más, pero en el fondo realmente sabe que ella todavía piensa en él.</p>
+      <img id="cali-cover" class="release-cover cali-cover" src="img/NO%20LO%20SE.png" alt="Portada de No lo sé">
+      <img id="cookie-cover" class="release-cover additional-cover" src="img/el-belmont-cookie-cover.png" alt="Portada de Cookies">
+ 
+    </div>
+    <div class="audio-frequency" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <audio id="release-preview" src="img/weekend-final.wav" preload="auto" loop></audio>
+    <audio id="cookie-preview" src="img/cookies-preview.wav" preload="auto" loop></audio>
+    <audio id="no-se-preview" src="img/no-se-preview.wav" preload="auto" loop></audio>
+    <button id="back-home-btn" class="back-home-button" type="button" aria-label="Volver al inicio">
+      ←
+    </button>
+  </main>
+
+  <video id="weekend-background-video" class="weekend-background-video" src="img/FONDO%20WEEKND.m4v" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <video id="cookie-background-video" class="cookie-background-video" src="img/VIDEO%20COOKIES.m4v" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <video id="no-se-background-video" class="no-se-background-video" src="img/NO%20LO%20SE.m4v" muted loop playsinline preload="auto" aria-hidden="true"></video>
+
+  <div class="social-links">
+    <header>
+  <a href="https://open.spotify.com/intl-es/artist/0fWRvWzZa5V3j64zp61jc4?si=Cr1bh8nvSk-o2raZmG5qkw" target="_blank" rel="noopener noreferrer">
+    <img src="img/spotify.webp" alt="" size="40" height="40">
+  </a>
+</header>
+
+
+
+<header>
+  <a href="https://www.instagram.com/aka.bbelmont/" target="_blank" rel="noopener noreferrer">
+
+  <img src="img/instagram logo.png" alt="" size="20" height="20">
+  </a>
+</header>
+
+
+
+<header>
+  <a href="mailto: alexisbelmont.12345@gmail.com"> 
+     <img src="img/mail.png" alt=""  size="25" height="25" >
+  </a>
+ 
+</header>
+  </div>
+<script src="./js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,537 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Comforter+Brush&display=swap');
+
+:root {
+  --color-bg: rgb(24, 24, 24);
+  --color-text: rgb(255, 255, 255);
+  --font-family: 'Bebas Neue', sans-serif;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: 1.5rem;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+.weekend-background-video,
+.cookie-background-video,
+.no-se-background-video {
+  display: none;
+}
+
+#toggle-theme-btn2 {
+  position: fixed;
+  top: 1rem;
+  left: -1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 10;
+}
+
+#toggle-theme-btn2 img {
+  display: block;
+  width: 160px;
+  height: auto;
+}
+
+.corner-image {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  width: 90px;
+  height: auto;
+  z-index: 10;
+}
+
+.brand-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-top: 16rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: center;
+  font-size: 7.5rem;
+  font-family: 'Comforter Brush', cursive;
+}
+
+.brand-button[hidden] {
+  display: none;
+}
+
+.brand-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 0.25rem;
+}
+
+.mood-dialog {
+  width: min(680px, calc(100vw - 2rem));
+  padding: 2rem;
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.mood-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.mood-dialog h2 {
+  margin: 0 0 1.5rem;
+  font-size: 2.5rem;
+}
+
+.mood-dialog-close {
+  display: block;
+  margin: 0 0 0 auto;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.mood-options {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.mood-option {
+  display: flex;
+  width: min(150px, 28vw);
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.25rem;
+}
+
+.mood-option:hover,
+.mood-option:focus-visible {
+  border-color: currentColor;
+  outline: none;
+}
+
+.mood-option img {
+  display: block;
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+
+.mood-recommendation {
+  margin: 0 auto 1rem;
+  text-align: center;
+  font-size: 2rem;
+}
+
+.mood-recommendation:empty {
+  display: none;
+}
+
+.latest-releases {
+  text-align: center;
+  font-size: 4rem;
+}
+
+#latest-release {
+  transform: translateY(6rem);
+}
+
+.release-covers {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  transform: translateY(-1.5rem);
+}
+
+.release-cover {
+  display: block;
+  width: min(220px, 40vw);
+  height: auto;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.release-cover.is-recommended {
+  outline: 4px solid currentColor;
+  outline-offset: 4px;
+}
+
+.iphone-frame {
+  position: relative;
+  display: block;
+}
+
+.iphone-device {
+  display: none;
+  width: min(220px, 40vw);
+  height: auto;
+  pointer-events: none;
+}
+
+.release-cover:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 0.25rem;
+}
+
+body.cover-focus-mode { background: #f8c8dc; }
+body.cover-focus-mode #latest-release { animation: cover-focus-in 0.6s ease-out both; }
+body.cover-focus-mode > header,
+body.cover-focus-mode > .corner-image,
+body.cover-focus-mode > .brand-button,
+body.cover-focus-mode > .social-links {
+  display: none;
+}
+
+body.cover-focus-mode #latest-release,
+body.cover-focus-mode .release-covers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.cover-focus-mode #latest-release {
+  position: relative;
+  z-index: 1;
+  flex-direction: column;
+  min-height: 100vh;
+  transform: none;
+}
+
+body.cover-focus-mode > .weekend-background-video,
+body.cookie-focus-mode > .cookie-background-video,
+body.no-se-focus-mode > .no-se-background-video {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+body.cookie-focus-mode > .weekend-background-video {
+  display: none;
+}
+
+body.no-se-focus-mode > .no-se-background-video {
+  opacity: 0.35;
+}
+
+body:not(.no-se-focus-mode).cover-focus-mode > .no-se-background-video,
+body.no-se-focus-mode > .weekend-background-video,
+body.no-se-focus-mode > .cookie-background-video {
+  display: none;
+}
+
+body.cover-focus-mode .latest-releases {
+  display: none;
+}
+
+body.cover-focus-mode .mood-recommendation {
+  display: none;
+}
+
+body.cover-focus-mode .back-home-button {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+  display: block;
+  margin: 0;
+  font-size: 2rem;
+}
+
+body.cover-focus-mode .iphone-frame {
+  width: min(320px, 70vw);
+  transform: none;
+}
+
+body.cover-focus-mode .iphone-device {
+  display: none;
+}
+
+body.cover-focus-mode .iphone-screen {
+  display: none;
+}
+
+body.cover-focus-mode .iphone-frame #release-cover {
+  position: static;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: rgb(255, 255, 255);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.release-description {
+  display: none;
+}
+
+.cookie-description {
+  display: none;
+}
+
+.no-se-description {
+  display: none;
+}
+
+body.cover-focus-mode .release-description,
+body.no-se-focus-mode .no-se-description,
+body.cookie-focus-mode .cookie-description {
+  display: block;
+  width: min(420px, 38vw);
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  line-height: 1.25;
+  text-align: left;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+body.no-se-focus-mode .no-se-description {
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.65);
+}
+
+body.cover-focus-mode:not(.no-se-focus-mode) .cali-cover {
+  display: none;
+}
+
+body.no-se-focus-mode .iphone-frame,
+body.no-se-focus-mode .release-description,
+body.no-se-focus-mode .cookie-description,
+body.no-se-focus-mode .audio-frequency {
+  display: none;
+}
+
+body.no-se-focus-mode .cali-cover {
+  display: block;
+  width: min(340px, 58vw);
+  height: auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+body.cover-focus-mode .additional-cover {
+  display: none;
+}
+
+body.cookie-focus-mode {
+  background: #b9d9f2;
+}
+
+body.cookie-focus-mode .iphone-frame,
+body.cookie-focus-mode .release-description,
+body.cookie-focus-mode .audio-frequency {
+  display: none;
+}
+
+body.cookie-focus-mode .additional-cover {
+  display: block;
+  width: min(340px, 58vw);
+  height: auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+body.cover-focus-mode .audio-frequency {
+  display: flex;
+}
+
+body.cookie-focus-mode .audio-frequency,
+body.no-se-focus-mode .audio-frequency {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .mood-dialog {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .mood-dialog h2 {
+    font-size: 2rem;
+  }
+
+  .mood-options {
+    gap: 0.25rem;
+  }
+
+  .mood-option {
+    width: 32%;
+    padding: 0.35rem;
+    font-size: 1rem;
+  }
+
+  .mood-option img {
+    height: 90px;
+  }
+
+  body.cover-focus-mode .release-covers {
+    flex-direction: column;
+    width: 90vw;
+  }
+
+  body.cover-focus-mode .iphone-frame {
+    width: min(320px, 75vw);
+  }
+
+  body.cover-focus-mode .release-description,
+  body.cookie-focus-mode .cookie-description,
+  body.no-se-focus-mode .no-se-description {
+    width: 85vw;
+    text-align: center;
+  }
+}
+
+.audio-frequency {
+  display: none;
+  width: 4.5rem;
+  height: 1.25rem;
+  align-items: end;
+  justify-content: center;
+  gap: 0.18rem;
+  margin: 0.8rem auto 0;
+}
+
+.audio-frequency span {
+  display: block;
+  width: 0.22rem;
+  height: 35%;
+  border-radius: 0.2rem;
+  background: currentColor;
+  animation: frequency-pulse 0.8s ease-in-out infinite alternate;
+}
+
+.audio-frequency span:nth-child(2) {
+  height: 65%;
+  animation-delay: -0.2s;
+}
+
+.audio-frequency span:nth-child(3) {
+  height: 100%;
+  animation-delay: -0.45s;
+}
+
+.audio-frequency span:nth-child(4) {
+  height: 55%;
+  animation-delay: -0.1s;
+}
+
+.audio-frequency span:nth-child(5) {
+  height: 80%;
+  animation-delay: -0.35s;
+}
+
+.audio-frequency span:nth-child(6) {
+  height: 45%;
+  animation-delay: -0.55s;
+}
+
+.audio-frequency span:nth-child(7) {
+  height: 90%;
+  animation-delay: -0.25s;
+}
+
+.audio-frequency span:nth-child(8) {
+  height: 60%;
+  animation-delay: -0.65s;
+}
+
+.audio-frequency span:nth-child(9) {
+  height: 40%;
+  animation-delay: -0.4s;
+}
+
+@keyframes frequency-pulse {
+  from {
+    transform: scaleY(0.35);
+    opacity: 0.45;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 0.9;
+  }
+}
+
+@keyframes cover-focus-in {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.back-home-button {
+  display: block;
+  margin: 0.6rem auto 0;
+  padding: 0.1rem 0.4rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.back-home-button:hover,
+.back-home-button:focus-visible {
+  opacity: 0.65;
+}
+
+.light-theme {
+  --color-bg: rgb(255, 255, 255);
+  --color-text: rgb(0, 0, 0);
+}
+
+.social-links {
+  display: flex;
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  align-items: center;
+  flex-direction: row;
+  gap: 0.5rem;
+}
+
+.social-links header {
+  margin: 0;
+}
+
+.social-links a {
+  display: flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-links img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
